@@ -1,6 +1,6 @@
 apiVersion: v2
-name: k8s-ingress-denier
-description: A Helm chart for Kubernetes
+name: global-denier
+description: Restrict ingress access
 
 # A chart can be either an 'application' or a 'library' chart.
 #

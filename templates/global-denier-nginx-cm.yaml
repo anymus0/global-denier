@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: global-denier-nginx-cm
+  namespace: {{ .Release.Namespace }}
+data:
+  default.conf: |
+{{- $conf := .Values.nginx.defaultConf | default (printf "server {\n  listen 80 default_server;\n  server_name _;\n  location /healthz {\n    return 200 \"ok\\n\";\n    add_header Content-Type text/plain;\n  }\n  location / {\n    return 403;\n  }\n}\n") -}}
+{{- printf "%s" $conf | nindent 4 }}

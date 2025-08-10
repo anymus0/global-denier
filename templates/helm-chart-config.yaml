@@ -1,0 +1,11 @@
+{{- if .Values.rke2NginxIngressController.helmChartConfig.enabled }}
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: rke2-ingress-nginx
+  namespace: kube-system
+spec:
+  valuesContent: |
+{{- $conf := .Values.rke2NginxIngressController.helmChartConfig.valuesContent -}}
+{{- printf "%s" $conf | nindent 4 }}
+{{- end }}

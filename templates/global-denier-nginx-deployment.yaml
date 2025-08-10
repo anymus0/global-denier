@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: global-denier-nginx
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    checksum/config: {{ include (print $.Template.BasePath "/global-denier-nginx-cm.yaml") . | sha256sum }}
+spec:
+  replicas: {{ .Values.nginx.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "global-denier.fullname" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "global-denier.fullname" . }}
+    spec:
+      containers:
+        - name: {{ .Values.nginx.image }}
+          image: "{{ .Values.nginx.registry }}/{{ .Values.nginx.repository }}/{{ .Values.nginx.image }}:{{ .Values.nginx.tag }}"
+          imagePullPolicy: {{ .Values.nginx.pullPolicy | default "IfNotPresent" }}
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d
+      volumes:
+        - name: nginx-conf
+          configMap:
+            name: global-denier-nginx-cm

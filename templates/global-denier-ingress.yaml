@@ -1,0 +1,21 @@
+# global default ingress pointing to nginx deny Service (activates on all unmatched traffic)
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: global-default-deny-http
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.class }}
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: global-denier-svc
+                port:
+                  number: 80
+{{- end }}
